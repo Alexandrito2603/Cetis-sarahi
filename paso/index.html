@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CETis 161 - Tu Bachillerato Tecnológico</title>
+    <style>
+        /* --- Estilos Generales y Reseteo --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        h2 {
+            text-align: center;
+            color: #004d99; /* Azul institucional */
+            margin-bottom: 30px;
+        }
+
+        /* --- Encabezado y Navegación (Header) --- */
+        header {
+            background: #004d99; /* Azul oscuro */
+            color: white;
+            padding: 10px 0;
+            border-bottom: 3px solid #ffcc00; /* Dorado/Amarillo */
+        }
+        header .logo {
+            float: left;
+            margin-left: 5%;
+        }
+        header .logo h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            float: right;
+        }
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+
+        /* --- Sección Principal (Hero/Slider) --- */
+        #hero {
+            background: url('https://tse4.mm.bing.net/th/id/OIP.OYgFpg1RYk5rdQu24YWohAHaFj?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3'); /* Placeholder de imagen */
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            text-align: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        #hero h2 {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        /* --- Sección de Estadísticas (Stats) --- */
+        #stats {
+            background: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .stat-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .stat-box {
+            flex-basis: 20%;
+            padding: 15px;
+            margin: 10px;
+            background: #e6f0ff;
+            border-radius: 8px;
+            min-width: 150px;
+        }
+        .stat-box .number {
+            font-size: 2.5em;
+            color: #004d99;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stat-box .label {
+            font-size: 1em;
+            color: #555;
+        }
+
+        /* --- Acerca de Nosotros (About) --- */
+        #about {
+            background: #fff;
+            padding: 40px 0;
+            border-top: 1px solid #ddd;
+        }
+        #about p {
+            text-align: justify;
+            max-width: 900px;
+            margin: 20px auto;
+        }
+
+        /* --- Oferta Educativa (Careers) --- */
+        #careers {
+            background: #f4f4f4;
+            padding: 40px 0;
+        }
+        .career-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+        .career-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 15px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .career-card h3 {
+            color: #004d99;
+            font-size: 1.2em;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 10px;
+        }
+
+        /* --- Sección de Directivos y Docentes (NUEVO) --- */
+        #directivos {
+            background: #fff;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .directivo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .directivo-card {
+            width: 200px; /* Tamaño fijo para la tarjeta */
+            text-align: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .directivo-card img {
+            width: 100%;
+            max-width: 150px; /* Asegura que la imagen no sea muy grande */
+            height: auto;
+            border-radius: 50%; /* Hace la imagen circular */
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 3px solid #004d99;
+        }
+        .directivo-card h4 {
+            color: #333;
+            margin: 5px 0 2px 0;
+            font-size: 1.1em;
+        }
+        .directivo-card p {
+            color: #004d99;
+            font-size: 0.9em;
+            font-style: italic;
+            margin: 0;
+        }
+        /* --- Pie de Página (Footer) --- */
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        footer .footer-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: left;
+            flex-wrap: wrap;
+        }
+        footer h4 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        footer ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        footer .contact-info, footer .quick-access {
+            min-width: 200px;
+            margin: 15px;
+        }
+        footer .copyright {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #555;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media (max-width: 768px) {
+            header .logo, nav {
+                float: none;
+                text-align: center;
+            }
+            nav ul {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                margin-top: 10px;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .stat-box {
+                flex-basis: 40%;
+            }
+            .career-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            footer .footer-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            footer .contact-info, footer .quick-access {
+                text-align: center;
+                min-width: unset;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>CETis 161</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#stats">Alumnos</a></li>
+                    <li><a href="#about">CETis</a></li>
+                    <li><a href="#careers">Oferta Educativa</a></li>
+                    <li><a href="#directivos">Docentes</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <h2>Centro de Estudios Tecnológicos industrial y de servicios No. 161</h2>
+    </section>
+
+    <section id="stats">
+        <div class="container">
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="number">1137</div>
+                    <div class="label">Alumnos Activos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">44</div>
+                    <div class="label">Personal Docente y Administrativo</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">5</div>
+                    <div class="label">Carreras Técnicas</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">2</div>
+                    <div class="label">Turnos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>Acerca de Nosotros</h2>
+            <p>Somos un Centro de Estudios Tecnológicos industrial y de servicios (CETis 161) que dependemos de la Dirección General de Educación Tecnológica Industria y de Servicios (DGETI). Ofrecemos el bachillerato tecnológico, con la finalidad de formar bachilleres técnicos que promuevan la producción de bienes y servicios.</p>
+
+            <p>Los estudios que ofrecemos son **bivalentes**, es decir, se estudia el bachillerato al mismo tiempo que una carrera técnica. Esto permite a nuestros egresados continuar sus estudios a nivel superior (formación propedéutica) y, al mismo tiempo, integrarse al sector productivo con una especialidad técnica (vertiente terminal).</p>
+        </div>
+    </section>
+
+    <section id="careers">
+        <div class="container">
+            <h2>Nuestra Oferta Educativa</h2>
+            <div class="career-grid">
+                
+                <div class="career-card">
+                    <h3>Bachillerato Tecnológico en Contabilidad</h3>
+                    <p>Forma especialistas capaces de llevar a cabo el registro sistemático de las operaciones de entidades comerciales o de servicios.</p>
+                </div>
+                
+                <div class="career-card">
+                    <h3>Bachillerato Tecnológico en Programación</h3>
+                    <p>Contribuye a la formación de personas capaces de integrarse a un mercado laboral dinámico y de alta demanda en el sector de las Tecnologías de la Información.</p>
+                </div>
+
+                <div class="career-card">
+                    <h3>Bachillerato Tecnológico en Mantenimiento Automotriz</h3>
+                    <p>Permite al estudiante prestar servicios en áreas de mantenimiento automotriz, siendo capaz de proporcionar servicio al automóvil moderno.</p>
+                </div>
+                
+                <div class="career-card">
+                    <h3>Bachillerato Tecnológico en Laboratorista Químico</h3>
+                    <p>Permitirá al alumno asistir en las operaciones básicas del laboratorio de acuerdo a procesos y normativas estandarizadas.</p>
+                </div>
+                
+                <div class="career-card">
+                    <h3>Bachillerato Tecnológico en Ofimática</h3>
+                    <p>Ofrece las competencias para realizar actividades dirigidas a obtener y gestionar información de manera digital, esencial en cualquier oficina moderna.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section id="directivos">
+        <div class="container">
+            <h2>Nuestros Directivos y Jefes de Departamento</h2>
+            <div class="directivo-grid">
+                
+                <div class="directivo-card">
+                    <img src="dire.jpeg" alt="Foto del Director">
+                    <h4>Juan Manuel Guerrero Vera</h4>
+                    <p>Director del Plantel</p>
+                </div>
+                
+                <div class="directivo-card">
+                    <img src="sub.jpeg" alt="Foto de Subdirector">
+                    <h4>Fabián Guillén Romero</h4>
+                    <p>Subdirector Académico</p>
+                </div>
+
+                <div class="directivo-card">
+                    <img src="plane.jpeg" alt="Foto de Jefa de Planeación">
+                    <h4>Adriana Ulloa Ruvalcaba</h4>
+                    <p>Jefa de Planeación y Evaluación</p>
+                </div>
+
+                <div class="directivo-card">
+                    <img src="jefa.jpeg" alt="Foto de Jefa de Servicios Administrativos">
+                    <h4>Daniela Núñez Arellano</h4>
+                    <p>Jefa de Servicios Administrativos</p>
+                </div>
+
+                <div class="directivo-card">
+                    <img src="rosa.jpeg" alt="Foto de Jefa de Vinculación">
+                    <h4>Rosa A. Martínez Tellez</h4>
+                    <p>Jefe de Vinculación con el Sector</p>
+                </div>
+                
+                <div class="directivo-card">
+                    <img src="cam.jpeg" alt="Foto de Jefe de Servicios Docentes">
+                    <h4>Gabriel Cambero C.</h4>
+                    <p>Jefe de Servicios Docentes T/V</p>
+                </div>
+                
+                <div class="directivo-card">
+                    <img src="deme.jpeg" alt="Foto de Jefe de Servicios Escolares">
+                    <h4>Demetrio Candelaria F.</h4>
+                    <p>Jefe de Servicios Escolares T/V</p>
+                </div>
+                
+                <div class="directivo-card">
+                    <img src="juan.jpeg" alt="Foto de Jefe de Servicios Escolares">
+                    <h4>Juan Amancio Venegas Ulloa</h4>
+                    <p>Jefe de Departamento Escolares T/M</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="contact-info">
+                    <h4>Contacto</h4>
+                    <p><strong>Ubicación:</strong> Juárez 10 col. Luis Echeverría Álvarez, Tala, Jalisco</p>
+                    <p><strong>Correo:</strong> contacto@cetis161.edu.mx</p>
+                    <p><strong>Teléfonos:</strong> 384-738-3886</p>
+                </div>
+
+                <div class="quick-access">
+                    <h4>Accesos Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Inscripciones</a></li>
+                        <li><a href="#">Galería</a></li>
+                        <li><a href="#">Buzón de Quejas</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2024 CETis 161 - Todos los derechos reservados. Diseñado para tarea académica.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
